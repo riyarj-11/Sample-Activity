@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Vessel Page"; }
+@model Vessel_Page.Models.Vessels
+
+<h2>Edit Vessel</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="VesselId" />
+    <div class="mb-3"><label>Vessel Name</label><input asp-for="Name" class="form-control" /></div>
+    <div class="mb-3"><label>IMO</label><input asp-for="IMO" class="form-control" /></div>
+    <div class="mb-3"><label>Call Sign</label><input asp-for="CallSign" class="form-control" /></div>
+    <div class="mb-3"><label>MMSI</label><input asp-for="MMSI" class="form-control" /></div>
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

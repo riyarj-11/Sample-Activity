@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Vessel Page"; }
+@model Vessel_Page.Models.Vessels
+
+<h2>Vessel Details</h2>
+<dl class="row">
+    <dt class="col-sm-2">Vessel Name</dt><dd class="col-sm-10">@Model.Name</dd>
+    <dt class="col-sm-2">IMO</dt><dd class="col-sm-10">@Model.IMO</dd>
+    <dt class="col-sm-2">Call Sign</dt><dd class="col-sm-10">@Model.CallSign</dd>
+    <dt class="col-sm-2">MMSI</dt><dd class="col-sm-10">@Model.MMSI</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.VesselId" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

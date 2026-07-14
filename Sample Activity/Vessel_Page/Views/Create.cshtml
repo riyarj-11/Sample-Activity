@@ -1,0 +1,31 @@
+@{ ViewData["Title"] = "Vessel Page"; }
+@model InventoryDashboard.Models.Vessels
+
+<style>
+    .form-control::placeholder {
+        color: #b0b0b0;
+        opacity: 1;
+    }
+</style>
+
+<h2>+ Add Vessel</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Vessel Name</label>
+        <input asp-for="Name" class="form-control" placeholder="Enter your vessel name" autocomplete="off" />
+    </div>
+    <div class="mb-3">
+        <label>IMO</label>
+        <input asp-for="IMO" class="form-control" placeholder="Enter your IMO number" autocomplete="off" />
+    </div>
+    <div class="mb-3">
+        <label>Call Sign</label>
+        <input asp-for="CallSign" class="form-control" placeholder="Enter your call sign" autocomplete="off" />
+    </div>
+    <div class="mb-3">
+        <label>MMSI</label>
+        <input asp-for="MMSI" class="form-control" placeholder="Enter your MMSI number" autocomplete="off" />
+    </div>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

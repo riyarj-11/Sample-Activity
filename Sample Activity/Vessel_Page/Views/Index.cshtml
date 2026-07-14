@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Vessel Page";
+}
+@model IEnumerable<Vessel_Page.Models.Vessels>
+
+<h2 class="mb-4">🚢 Vessel Page</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">+ Add Vessel</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Vessel Name</th><th>IMO</th><th>Call Sign</th><th>MMSI</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var v in Model)
+    {
+        <tr>
+            <td>@v.Name</td>
+            <td>@v.IMO</td>
+            <td>@v.CallSign</td>
+            <td>@v.MMSI</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@v.VesselId" class="btn btn-sm btn-info">View</a>
+                <a asp-action="Edit" asp-route-id="@v.VesselId" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@v.VesselId" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
